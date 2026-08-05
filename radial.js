@@ -1,4 +1,8 @@
 (() => {
+  const portal=document.querySelector("#portal"),portalButton=portal.querySelector(".portal-square");
+  const enterKhora=()=>{portal.classList.add("entering");setTimeout(()=>portal.remove(),1650)};
+  portalButton.addEventListener("click",enterKhora,{once:true});
+  portalButton.focus();
   const clusters=[...document.querySelectorAll(".cluster")];
   const sets=[["Channel Chasers"]];
   const points=[
@@ -60,7 +64,7 @@
   document.querySelector("#world").append(landCluster);
   const physicalCluster=document.createElement("section");physicalCluster.className="physical-cluster";
   const physicalPositions=[[430,365,115],[675,445,185]];
-  const physicalTexts=["PHYSICAL MANIFESTATION","LET'S INVESTIGATE THESE ELEMENTS"];
+  const physicalTexts=["PHYSICAL MANIFESTATION","WHERE THIS LANDSCAPE ACTUALLY MANIFESTS?"];
   physicalTexts.forEach((text,index)=>{
     const [x,y,z]=physicalPositions[index],box=document.createElement("div");box.className="physical-box";box.style.transform=`translate3d(${x}px,${y}px,${z}px)`;box.innerHTML=`<small>PHYSICAL INQUIRY / 0${index+1}</small><strong>${text}</strong>`;physicalCluster.append(box);
   });
@@ -70,8 +74,15 @@
   const physicalInfo=document.createElement("section");physicalInfo.className="physical-info";
   const datasetBox=document.createElement("button");datasetBox.className="physical-info-box dataset-box";datasetBox.style.transform="translate3d(900px,340px,65px)";datasetBox.innerHTML="<small>COLLECTION / 001</small><strong>DATASET</strong><span>22 PHYSICAL + ECOLOGICAL LAYERS &rarr;</span>";physicalInfo.append(datasetBox);
   const ecologyBox=document.createElement("button");ecologyBox.className="physical-info-box ecology-box";ecologyBox.style.transform="translate3d(885px,540px,-35px)";ecologyBox.innerHTML="<small>ECOLOGICAL ENTANGLEMENTS / 002</small><strong>EVERYTHING IS INTERCONNECTED</strong><span>WHAT LANDSCAPES DOES THE INTERNET PRODUCE? &rarr;</span>";physicalInfo.append(ecologyBox);
-  const classificationBox=document.createElement("div");classificationBox.className="physical-info-box classification-box";classificationBox.style.transform="translate3d(1115px,485px,145px)";classificationBox.innerHTML="<small>CRITICAL QUESTION / 003</small><strong>DOES WORKING WITH ELEMENTS ALSO MEAN GENERATING A CLASSIFICATION?</strong>";physicalInfo.append(classificationBox);
+  const classificationBox=document.createElement("div");classificationBox.className="physical-info-box classification-box";classificationBox.style.transform="translate3d(1115px,485px,145px)";classificationBox.innerHTML="<small>FOUCAULT / THE ORDER OF THINGS</small><strong>WHAT ORDER OF KNOWLEDGE DOES THIS CLASSIFICATION PRODUCE?</strong>";physicalInfo.append(classificationBox);
   const rhizomeBox=document.createElement("button");rhizomeBox.className="physical-info-box rhizome-box";rhizomeBox.style.transform="translate3d(630px,635px,105px)";rhizomeBox.innerHTML='<img src="assets/thousand-plateaus.png" alt="A Thousand Plateaus di Gilles Deleuze e Felix Guattari"><span><small>REFERENCE / RHIZOME</small><strong>HORIZONTAL AND NON-HIERARCHICAL MODEL</strong></span>';physicalInfo.append(rhizomeBox);
+  const physicalReferences=[
+    {title:"Hyperobjects",author:"Timothy Morton",src:"assets/hyperobjects.png",pos:[1100,690,-25]},
+    {title:"Environments of Planetary Urbanization",author:"Neil Brenner, Swarnabh Ghosh, Nikos Katsikis",src:"assets/planetary-urbanization.png",pos:[835,790,120],wide:true}
+  ];
+  physicalReferences.forEach((item,index)=>{
+    const card=document.createElement("button");card.className=`reference-index-card physical-reference-card ${item.wide?"wide":""}`;card.style.transform=`translate3d(${item.pos[0]}px,${item.pos[1]}px,${item.pos[2]}px)`;card.dataset.src=item.src;card.dataset.title=item.title;card.dataset.author=item.author;card.innerHTML=`<img src="${item.src}" alt="${item.title}"><span><small>PHYSICAL REF / 0${index+1}</small><strong>${item.title}</strong><em>${item.author}</em></span>`;physicalInfo.append(card);
+  });
   [[675,445,185,900,340,65],[675,445,185,885,540,-35],[675,445,185,630,635,105]].forEach(coords=>{
     const [sx,sy,sz,tx,ty,tz]=coords,trail=document.createElement("div");trail.className="physical-info-trail";
     for(let step=1;step<=8;step++){const frame=document.createElement("i"),t=step/8;frame.style.transform=`translate3d(${sx+(tx-sx)*t-90}px,${sy+(ty-sy)*t-52}px,${sz+(tz-sz)*t}px) scale(${.2+.8*t})`;trail.append(frame)}
@@ -84,43 +95,41 @@
   const mappingCluster=document.createElement("section");mappingCluster.className="mapping-cluster";
   const mappingItems=[
     {type:"question",x:-875,y:325,z:80,label:"REPRESENTATION / ECOSYSTEM",title:"HOW CAN WE REPRESENT THE ECOSYSTEM?"},
-    {type:"image",x:-1080,y:485,z:155,label:"CARTOGRAPHIC OVERLAY",src:"assets/ecosystem-overlay.png"},
+    {type:"image map-large",x:-1200,y:650,z:155,label:"SUBMARINE CABLES / EBSAS / SURFACE CHLOROPHYLL",src:"assets/global-submarine-cables-ebsas-chlorophyll.png"},
     {type:"image",x:-815,y:535,z:-40,label:"TEMPORAL MAPPING / PLANTING CALENDAR",src:"assets/planting-calendar.png"},
     {type:"image portrait",x:-555,y:430,z:135,label:"MAPPING MATRIX / ECOLOGICAL RELATIONS",src:"assets/mapping-matrix.png"},
-    {type:"reference",x:-610,y:650,z:-110,label:"REFERENCE / LANDSCAPE",title:"TAKING MEASURES ACROSS THE AMERICAN LANDSCAPE",text:"James Corner + Alex S. MacLean"}
+    {type:"reference",x:-610,y:650,z:-110,label:"REFERENCE / LANDSCAPE",title:"TAKING MEASURES ACROSS THE AMERICAN LANDSCAPE",text:"James Corner + Alex S. MacLean"},
+    {type:"statement",x:-315,y:625,z:35,label:"MAP / MATRIX",title:"MAP BECOME A TOOL FOR LOCATING,<br>MATRIX BECOME A TOOL FOR RELATING"}
   ];
   mappingItems.forEach((item,index)=>{
-    const panel=document.createElement(index===0||item.type==="reference"?"div":"button");panel.className=`mapping-panel ${item.type}`;panel.style.transform=`translate3d(${item.x}px,${item.y}px,${item.z}px)`;
+    const panel=document.createElement(index===0||item.type==="reference"||item.type==="statement"?"div":"button");panel.className=`mapping-panel ${item.type}`;panel.style.transform=`translate3d(${item.x}px,${item.y}px,${item.z}px)`;
     panel.innerHTML=item.type.includes("image")?`<img src="${item.src}" alt="${item.label}"><span><small>${item.label}</small><b>OPEN &nearr;</b></span>`:`<small>${item.label}</small><strong>${item.title}</strong>${item.text?`<em>${item.text}</em>`:""}`;
     if(item.src){panel.dataset.src=item.src;panel.dataset.title=item.label}
     mappingCluster.append(panel);
     if(index>0){const trail=document.createElement("div");trail.className="mapping-trail";for(let step=1;step<=8;step++){const frame=document.createElement("i"),t=step/8;frame.style.transform=`translate3d(${-875+(item.x+875)*t-95}px,${325+(item.y-325)*t-60}px,${80+(item.z-80)*t}px) scale(${.2+.8*t})`;trail.append(frame)}mappingCluster.append(trail)}
   });
   document.querySelector("#world").append(mappingCluster);
-  const powerCluster=document.createElement("section");powerCluster.className="power-cluster";
-  const powerQuestion=document.createElement("div");powerQuestion.className="power-question";powerQuestion.style.transform="translate3d(-120px,545px,-180px)";powerQuestion.innerHTML="<small>POWER / SYSTEMS / 001</small><strong>HOW ARE THEY RELATED TO THE GENERATION OF POWER?</strong>";powerCluster.append(powerQuestion);
-  const powerImage=document.createElement("button");powerImage.className="power-image";powerImage.style.transform="translate3d(165px,595px,35px)";powerImage.innerHTML='<img src="assets/calculating-empires.png" alt="Calculating Empires di Kate Crawford e Vladan Joler"><span><small>CALCULATING EMPIRES</small><b>KATE CRAWFORD + VLADAN JOLER / 2023 &nearr;</b></span>';powerCluster.append(powerImage);
+  const powerQuestion=document.createElement("div");powerQuestion.className="power-question";powerQuestion.style.transform="translate3d(450px,835px,-80px)";powerQuestion.innerHTML="<small>POWER / SYSTEMS / 001</small><strong>HOW ARE THEY RELATED TO THE GENERATION OF POWER?</strong>";physicalInfo.append(powerQuestion);
+  const powerImage=document.createElement("button");powerImage.className="power-image";powerImage.style.transform="translate3d(740px,875px,60px)";powerImage.innerHTML='<img src="assets/calculating-empires.png" alt="Calculating Empires di Kate Crawford e Vladan Joler"><span><small>CALCULATING EMPIRES</small><b>KATE CRAWFORD + VLADAN JOLER / 2023 &nearr;</b></span>';physicalInfo.append(powerImage);
   const powerTrail=document.createElement("div");powerTrail.className="power-trail";
-  for(let step=1;step<=12;step++){const frame=document.createElement("i"),t=step/12;frame.style.transform=`translate3d(${-120+285*t-140}px,${545+50*t-55}px,${-180+215*t}px) scale(${.16+.84*t})`;powerTrail.append(frame)}
-  powerCluster.append(powerTrail);document.querySelector("#world").append(powerCluster);
+  for(let step=1;step<=12;step++){const frame=document.createElement("i"),t=step/12;frame.style.transform=`translate3d(${450+290*t-140}px,${835+40*t-55}px,${-80+140*t}px) scale(${.16+.84*t})`;powerTrail.append(frame)}
+  physicalInfo.append(powerTrail);
   const referencesCluster=document.createElement("section");referencesCluster.className="references-cluster";
   const references=[
-    {title:"The Stack",author:"Benjamin H. Bratton",src:"assets/the-stack.png",pos:[-355,-415,-520]},
-    {title:"Hyperobjects",author:"Timothy Morton",src:"assets/hyperobjects.png",pos:[-110,-470,-430]},
-    {title:"Environments of Planetary Urbanization",author:"Neil Brenner, Swarnabh Ghosh, Nikos Katsikis",src:"assets/planetary-urbanization.png",pos:[145,-415,-550]}
+    {title:"The Stack",author:"Benjamin H. Bratton",src:"assets/the-stack.png",pos:[-110,-450,-520]}
   ];
-  const referencesTitle=document.createElement("div");referencesTitle.className="references-title";referencesTitle.style.transform="translate3d(20px,-270px,-710px)";referencesTitle.innerHTML="<small>FOUNDATION / 007</small><strong>THEORETICAL GROUND</strong><span>THREE CORE REFERENCES</span>";referencesCluster.append(referencesTitle);
+  const referencesTitle=document.createElement("div");referencesTitle.className="references-title";referencesTitle.style.transform="translate3d(20px,-270px,-710px)";referencesTitle.innerHTML="<small>FOUNDATION / 007</small><strong>THEORETICAL GROUND</strong><span>CORE REFERENCE</span>";referencesCluster.append(referencesTitle);
   references.forEach((item,index)=>{
     const card=document.createElement("button");card.className=`reference-index-card ${item.wide?"wide":""}`;card.style.transform=`translate3d(${item.pos[0]}px,${item.pos[1]}px,${item.pos[2]}px)`;card.dataset.src=item.src;card.dataset.title=item.title;card.dataset.author=item.author;card.innerHTML=`<img src="${item.src}" alt="${item.title}"><span><small>REF / ${String(index+1).padStart(2,"0")}</small><strong>${item.title}</strong><em>${item.author}</em></span>`;referencesCluster.append(card);
     const trail=document.createElement("div");trail.className="reference-index-trail";for(let step=1;step<=7;step++){const frame=document.createElement("i"),t=step/7;frame.style.transform=`translate3d(${20+(item.pos[0]-20)*t-80}px,${-270+(item.pos[1]+270)*t-60}px,${-710+(item.pos[2]+710)*t}px) scale(${.18+.82*t})`;trail.append(frame)}referencesCluster.append(trail);
   });
   document.querySelector("#world").append(referencesCluster);
   const viewport=document.querySelector("#viewport"),world=document.querySelector("#world"),canvas=document.querySelector("#space"),ctx=canvas.getContext("2d"),coords=document.querySelector("#coords"),intro=document.querySelector(".intro"),detail=document.querySelector("#detail"),about=document.querySelector("#about"),nav=[...document.querySelectorAll("[data-view]")];
-  const state={rx:-4,ry:-6,z:.52,ox:0,oy:0,trx:-4,try:-6,tz:.52,tox:0,toy:0,drag:false,x:0,y:0,moved:false};
+  const state={rx:0,ry:0,z:.52,ox:0,oy:0,trx:0,try:0,tz:.52,tox:0,toy:0,drag:false,x:0,y:0,moved:false};
   const views={
-    a:{rx:-2,ry:-3,z:1.18,x:0,y:0},
-    b:{rx:4,ry:-8,z:.92,x:-280,y:-400},
-    c:{rx:4,ry:8,z:.82,x:535,y:-260},
+    a:{rx:0,ry:0,z:2,x:0,y:0},
+    b:{rx:2,ry:-4,z:.65,x:-315,y:-390},
+    c:{rx:2,ry:4,z:.66,x:400,y:-350},
     d:{rx:-4,ry:5,z:.94,x:420,y:250},
     e:{rx:-5,ry:-7,z:.8,x:-400,y:270},
     f:{rx:-28,ry:-6,z:.72,x:90,y:450}
@@ -130,7 +139,7 @@
   viewport.onpointerdown=e=>{if(e.target.closest("button,a,aside"))return;state.drag=true;state.moved=false;state.x=e.clientX;state.y=e.clientY;viewport.classList.add("drag");viewport.setPointerCapture?.(e.pointerId)};
   viewport.onpointermove=e=>{if(!state.drag)return;const dx=e.clientX-state.x,dy=e.clientY-state.y;if(Math.abs(dx)+Math.abs(dy)>2)state.moved=true;state.try+=dx*.13;state.trx=Math.max(-55,Math.min(55,state.trx-dy*.1));state.x=e.clientX;state.y=e.clientY;intro.style.opacity=".12";nav.forEach(b=>b.classList.remove("active"))};
   viewport.onpointerup=viewport.onpointercancel=()=>{state.drag=false;viewport.classList.remove("drag")};
-  viewport.onwheel=e=>{e.preventDefault();state.tz=Math.max(.42,Math.min(1.5,state.tz-e.deltaY*.0008))};
+  viewport.onwheel=e=>{e.preventDefault();state.tz=Math.max(.42,Math.min(2,state.tz-e.deltaY*.0008))};
   nav.forEach(b=>b.onclick=()=>{const view=views[b.dataset.view];state.trx=view.rx;state.try=view.ry;state.tz=view.z;state.tox=view.x;state.toy=view.y;intro.style.opacity=".12";detail.classList.remove("open");about.classList.remove("open");nav.forEach(x=>x.classList.toggle("active",x===b))});
   const placeholder='<p>Spazio riservato al contenuto. Qui potremo inserire testo, immagini, video, documenti o collegamenti relativi a ciascun materiale.</p>';
   const channelChasers=`
@@ -146,15 +155,34 @@
   document.querySelectorAll(".card").forEach(card=>card.onclick=()=>{if(state.moved)return;const isChannel=card.dataset.title==="Channel Chasers";detail.querySelector(".code").textContent=`${card.dataset.code} / ${isChannel?"REFERENCE":"MATERIAL"}`;detail.querySelector("h2").textContent=card.dataset.title;detail.querySelector(".detail-content").innerHTML=isChannel?channelChasers:placeholder;detail.querySelector(".detail-status").textContent=isChannel?"MORPHOLOGY / MEDIA TERRITORY":"CONTENT / TO BE ADDED";detail.classList.toggle("research",isChannel);detail.classList.add("open");about.classList.remove("open")});
   document.querySelectorAll(".concept-card").forEach((card,index)=>card.onclick=()=>{if(state.moved)return;detail.querySelector(".code").textContent=`A-01.${index+1} / KEY CONCEPT`;detail.querySelector("h2").textContent=card.dataset.title;detail.querySelector(".detail-content").innerHTML=`<div class="concept-detail-index">CHANNEL CHASERS / CONCEPT 0${index+1}</div><p class="concept-detail-copy">${card.dataset.description}</p>`;detail.querySelector(".detail-status").textContent="RELATED REFERENCE / CHANNEL CHASERS";detail.classList.remove("research");detail.classList.add("open");about.classList.remove("open")});
   const datasetItems=["Submarine cables","Landing stations","Data centers","Internet Exchange Points (IXPs)","Server farms","Cell towers","Satellites","Fiber-optic networks","Routers and switching facilities","Network Operation Centers (NOCs)","Edge computing facilities","Cloud regions","Power infrastructure and electrical grids supporting data centers","Cooling systems","Cable conduits and underground ducts","Warehouses for cloud infrastructure","Energy landscapes","Water consumption","Mining sites for rare-earth minerals","Manufacturing plants for chips and hardware","Electronic waste (e-waste)","Logistics infrastructures"];
-  datasetBox.onclick=()=>{detail.querySelector(".code").textContent="PHYSICAL MANIFESTATION / DATASET";detail.querySelector("h2").textContent="Dataset";detail.querySelector(".detail-content").innerHTML=`<p class="dataset-intro">Physical and ecological layers through which the Internet manifests.</p><ol class="dataset-list">${datasetItems.map((item,index)=>`<li><span>${String(index+1).padStart(2,"0")}</span>${item}</li>`).join("")}</ol>`;detail.querySelector(".detail-status").textContent="DATASET / 22 LAYERS";detail.classList.add("research","open");about.classList.remove("open")};
+  datasetBox.onclick=()=>{detail.querySelector(".code").textContent="PHYSICAL MANIFESTATION / DATASET";detail.querySelector("h2").textContent="Dataset";detail.querySelector(".detail-content").innerHTML=`<p class="dataset-intro">Physical and ecological layers through which the Internet manifests.</p><ol class="dataset-list">${datasetItems.map((item,index)=>`<li><span>${String(index+1).padStart(2,"0")}</span>${item}</li>`).join("")}</ol>`;detail.querySelector(".detail-status").textContent="DATASET / 22 LAYERS";detail.classList.add("research","dataset-detail","open");about.classList.remove("open")};
+  document.addEventListener("click",event=>{if(!event.target.closest(".dataset-box,#detail"))detail.classList.remove("dataset-detail")},true);
   ecologyBox.onclick=()=>{detail.querySelector(".code").textContent="PHYSICAL MANIFESTATION / ECOLOGY";detail.querySelector("h2").textContent="Everything is interconnected";detail.querySelector(".detail-content").innerHTML='<div class="ecology-questions"><p>These layers intersect with ecological systems — but how?</p><p>What landscapes does the Internet produce?</p><p>How does the Internet reconfigure ecological landscapes?</p><p>How does the Internet inscribe itself onto the Earth’s ecosystems?</p><p>What ecological footprint does the Internet leave behind?</p></div>';detail.querySelector(".detail-status").textContent="ECOLOGICAL ENTANGLEMENTS / OPEN QUESTIONS";detail.classList.add("research","open");about.classList.remove("open")};
-  rhizomeBox.onclick=()=>{detail.querySelector(".code").textContent="REFERENCE / DELEUZE + GUATTARI";detail.querySelector("h2").textContent="Rhizome";detail.querySelector(".detail-content").innerHTML='<img class="detail-book" src="assets/thousand-plateaus.png" alt="A Thousand Plateaus"><p class="concept-detail-copy">A horizontal and non-hierarchical model. The Internet can be read as a multiplicity of interconnected physical, ecological, and informational layers without a single organizing center.</p>';detail.querySelector(".detail-status").textContent="A THOUSAND PLATEAUS / CONCEPTUAL REFERENCE";detail.classList.add("research","open");about.classList.remove("open")};
-  document.querySelectorAll(".mapping-panel.image").forEach(panel=>panel.onclick=()=>{detail.querySelector(".code").textContent="MAPPING / ECOSYSTEM REPRESENTATION";detail.querySelector("h2").textContent=panel.dataset.title;detail.querySelector(".detail-content").innerHTML=`<img class="detail-mapping-image" src="${panel.dataset.src}" alt="${panel.dataset.title}"><p>Representation operates here as an analytical instrument: relationships, temporal processes, and ecological variables become visible through spatial organization.</p>`;detail.querySelector(".detail-status").textContent="VISUAL METHOD / MAPPING";detail.classList.add("research","open");about.classList.remove("open")});
+  rhizomeBox.onclick=()=>{detail.querySelector(".code").textContent="REFERENCE / DELEUZE + GUATTARI";detail.querySelector("h2").textContent="A Thousand Plateaus";detail.querySelector(".detail-content").innerHTML='<img class="detail-book" src="assets/thousand-plateaus.png" alt="A Thousand Plateaus"><h3 class="rhizome-concept">RHIZOME</h3><p class="rhizome-copy">A rhizome is an open, horizontal, and non-hierarchical model: any point can connect to any other, without a single center or a predetermined order.</p>';detail.querySelector(".detail-status").textContent="DELEUZE + GUATTARI / CONCEPTUAL REFERENCE";detail.classList.add("research","rhizome-detail","open");about.classList.remove("open")};
+  document.addEventListener("click",event=>{if(!event.target.closest(".rhizome-box,#detail"))detail.classList.remove("rhizome-detail")},true);
+  document.querySelectorAll(".mapping-panel.image").forEach(panel=>panel.onclick=()=>{
+    const isCorner=panel.dataset.title==="TEMPORAL MAPPING / PLANTING CALENDAR",isMcHarg=panel.dataset.title==="MAPPING MATRIX / ECOLOGICAL RELATIONS";
+    detail.querySelector(".code").textContent=isCorner?"MAPPING / JAMES CORNER":isMcHarg?"MATRIX / IAN MCHARG":"MAPPING / ECOSYSTEM REPRESENTATION";
+    detail.querySelector("h2").textContent=isCorner?"James Corner":isMcHarg?"Ian McHarg":panel.dataset.title;
+    detail.querySelector(".detail-content").innerHTML=isCorner?`<img class="detail-mapping-image" src="${panel.dataset.src}" alt="${panel.dataset.title}"><p class="corner-note">Mapping is an active and speculative practice.</p>`:isMcHarg?`<img class="detail-mapping-image" src="${panel.dataset.src}" alt="${panel.dataset.title}"><p class="mcharg-note">The matrix becomes a relational instrument, making visible the interactions between environmental factors and design decisions.</p>`:`<img class="detail-mapping-image" src="${panel.dataset.src}" alt="${panel.dataset.title}"><p>Representation operates here as an analytical instrument: relationships, temporal processes, and ecological variables become visible through spatial organization.</p>`;
+    detail.querySelector(".detail-status").textContent=isCorner?"NOTE / MAPPING PRACTICE":isMcHarg?"NOTE / RELATIONAL MATRIX":"VISUAL METHOD / MAPPING";detail.classList.toggle("corner-detail",isCorner);detail.classList.toggle("mcharg-detail",isMcHarg);detail.classList.add("research","open");about.classList.remove("open")
+  });
+  document.addEventListener("click",event=>{if(!event.target.closest('[data-title="TEMPORAL MAPPING / PLANTING CALENDAR"],#detail'))detail.classList.remove("corner-detail")},true);
+  document.addEventListener("click",event=>{if(!event.target.closest('[data-title="MAPPING MATRIX / ECOLOGICAL RELATIONS"],#detail'))detail.classList.remove("mcharg-detail")},true);
   powerImage.onclick=()=>{detail.querySelector(".code").textContent="POWER / SYSTEMS / INFRASTRUCTURES";detail.querySelector("h2").textContent="Calculating Empires";detail.querySelector(".detail-content").innerHTML='<img class="detail-power-image" src="assets/calculating-empires.png" alt="Calculating Empires"><p class="concept-detail-copy">A visual genealogy of technology and power. The map connects communication, computation, classification, infrastructure, automation, and control across historical time.</p>';detail.querySelector(".detail-status").textContent="KATE CRAWFORD + VLADAN JOLER / 2023";detail.classList.add("research","open");about.classList.remove("open")};
-  document.querySelectorAll(".reference-index-card").forEach(card=>card.onclick=()=>{detail.querySelector(".code").textContent="ARCHIVE / REFERENCE";detail.querySelector("h2").textContent=card.dataset.title;detail.querySelector(".detail-content").innerHTML=`<img class="detail-reference-image" src="${card.dataset.src}" alt="${card.dataset.title}"><p class="reference-author">${card.dataset.author}</p>`;detail.querySelector(".detail-status").textContent="CONCEPTUAL + VISUAL SOURCE";detail.classList.add("research","open");about.classList.remove("open")});
+  document.querySelectorAll(".reference-index-card").forEach(card=>card.onclick=()=>{
+    const isHyperobject=card.dataset.title==="Hyperobjects",isPlanetary=card.dataset.title==="Environments of Planetary Urbanization";
+    detail.querySelector(".code").textContent=isHyperobject?"TIMOTHY MORTON / CONCEPT":isPlanetary?"NEIL BRENNER / CONCEPT":"ARCHIVE / REFERENCE";
+    detail.querySelector("h2").textContent=card.dataset.title;
+    detail.querySelector(".detail-content").innerHTML=isHyperobject?`<img class="detail-reference-image" src="${card.dataset.src}" alt="${card.dataset.title}"><h3 class="hyperobject-concept">HYPEROBJECTS</h3><p class="hyperobject-copy">Hyperobjects are entities so massively distributed across time and space that they exceed direct human perception, while profoundly shaping the environments in which we live.</p>`:isPlanetary?`<img class="detail-reference-image" src="${card.dataset.src}" alt="${card.dataset.title}"><h3 class="planetary-concept">PLANETARY URBANIZATION</h3><p class="planetary-copy">Planetary urbanization describes how urban processes extend far beyond cities, reorganizing territories, infrastructures, resources, and ecosystems across the entire planet.</p>`:`<img class="detail-reference-image" src="${card.dataset.src}" alt="${card.dataset.title}"><p class="reference-author">${card.dataset.author}</p>`;
+    detail.querySelector(".detail-status").textContent=isHyperobject?"TIMOTHY MORTON / CONCEPTUAL REFERENCE":isPlanetary?"NEIL BRENNER ET AL. / CONCEPTUAL REFERENCE":"CONCEPTUAL + VISUAL SOURCE";
+    detail.classList.toggle("hyperobject-detail",isHyperobject);detail.classList.toggle("planetary-detail",isPlanetary);detail.classList.add("research","open");about.classList.remove("open")
+  });
+  document.addEventListener("click",event=>{if(!event.target.closest('[data-title="Hyperobjects"],#detail'))detail.classList.remove("hyperobject-detail")},true);
+  document.addEventListener("click",event=>{if(!event.target.closest('[data-title="Environments of Planetary Urbanization"],#detail'))detail.classList.remove("planetary-detail")},true);
   detail.querySelector(".close").onclick=()=>detail.classList.remove("open");
   document.querySelector("#aboutBtn").onclick=()=>{about.classList.toggle("open");detail.classList.remove("open")};
   document.querySelector(".logo").onclick=e=>{e.preventDefault();detail.querySelector(".code").textContent="KHORA / NAME / CONCEPT";detail.querySelector("h2").textContent="Why Khōra?";detail.querySelector(".detail-content").innerHTML='<div class="why-khora"><p>I chose the name <em>Khōra</em> because it describes the kind of space I am interested in investigating.</p><p>In Plato’s <em>Timaeus</em>, khōra is neither a form nor an object, but a receptacle: a generative field where things can emerge before taking shape.</p><p>I find this concept particularly relevant to the Internet, not as a network or an infrastructure, but as a latent territory whose morphology is continuously generated by the forces acting upon it.</p></div>';detail.querySelector(".detail-status").textContent="GENERATIVE FIELD / LATENT TERRITORY";detail.classList.add("research","open");about.classList.remove("open")};
-  onkeydown=e=>{if(e.key==="ArrowLeft")state.try-=8;if(e.key==="ArrowRight")state.try+=8;if(e.key==="ArrowUp")state.trx+=6;if(e.key==="ArrowDown")state.trx-=6;if(e.key==="+"||e.key==="=")state.tz=Math.min(1.5,state.tz+.1);if(e.key==="-")state.tz=Math.max(.42,state.tz-.1);if(e.key==="Escape"){detail.classList.remove("open");about.classList.remove("open")}};
+  onkeydown=e=>{if(e.key==="ArrowLeft")state.try-=8;if(e.key==="ArrowRight")state.try+=8;if(e.key==="ArrowUp")state.trx+=6;if(e.key==="ArrowDown")state.trx-=6;if(e.key==="+"||e.key==="=")state.tz=Math.min(2,state.tz+.1);if(e.key==="-")state.tz=Math.max(.42,state.tz-.1);if(e.key==="Escape"){detail.classList.remove("open");about.classList.remove("open")}};
   onresize=resize;resize();render();
 })();

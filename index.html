@@ -5,9 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Khôra — archivio spaziale di materiali, idee e ricerche.">
   <title>Khôra — Spatial Archive</title>
-  <link rel="stylesheet" href="radial.css">
+  <link rel="stylesheet" href="radial.css?v=20260804-22">
 </head>
 <body>
+  <div id="portal" class="portal" role="dialog" aria-modal="true" aria-label="Entra nello spazio Khôra">
+    <button class="portal-square" type="button" aria-label="Entra in Khôra">
+      <span class="portal-title">KHÔRA</span>
+      <span class="portal-action">ENTER / 001</span>
+    </button>
+  </div>
   <header><a class="logo" href="#">KHÔRA<span>°</span></a><p id="coords">ORBIT / 000° &nbsp; TILT / 000°</p><button id="aboutBtn">ABOUT</button></header>
   <main id="viewport">
     <canvas id="space"></canvas>
@@ -19,9 +25,8 @@
     <div class="scene"><div id="world">
       <section class="cluster ca" data-name="Channel Chasers"><div class="label"><small>REFERENCE / 01</small><h2>Channel Chasers</h2></div></section>
       <div class="question-node" aria-hidden="true">
-        <small>ORIGIN / Q.01</small>
-        <strong>WHAT IS THE<br>MORPHOLOGY OF<br>THE INTERNET?</strong>
-        <span>HOW DOES IT MANIFEST? &rarr;</span>
+        <strong>DOES THE INTERNET<br>HAVE ITS OWN<br>MORPHOLOGY?</strong>
+        <span>CAN IT BE UNDERSTOOD AS A LANDSCAPE?</span>
       </div>
     </div></div>
     <nav aria-label="Navigazione tra i cluster">
@@ -42,6 +47,6 @@
     <small class="detail-status">CONTENT / TO BE ADDED</small>
   </aside>
   <aside id="about"><small>KHÔRA / SPATIAL ARCHIVE</small><p>Un ambiente tridimensionale per esplorare materiali di ricerca organizzati in tre costellazioni. I contenuti mostrati sono segnaposto.</p><p>Mouse: trascina + rotella<br>Touch: trascina<br>Tastiera: frecce + / −</p></aside>
-  <script src="radial.js"></script>
+  <script src="radial.js?v=20260804-23"></script>
 </body>
 </html>
