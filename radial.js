@@ -47,20 +47,25 @@
   phraseCluster.append(phraseBridge);document.querySelector("#world").append(phraseCluster);
   const landCluster=document.createElement("section");landCluster.className="land-cluster";
   const landItems=[
-    {kind:"lead",x:610,y:-545,z:40,label:"METHOD / LAND ART",title:"LAND ART CAN BE USED LIKE A LENS?",text:"My primary reference is Land Art. I aim to investigate the web through the same conceptual lens with which Land Art artists engaged the landscape."},
-    {kind:"image",x:845,y:-425,z:135,src:"assets/lightning-field.png",label:"THE LIGHTNING FIELD",credit:"W. DE MARIA"},
-    {kind:"text",x:595,y:-330,z:-35,label:"PROCESS / 01",text:"The artwork is not the landscape itself, but the process of revealing the forces that continuously generate its morphology."},
-    {kind:"text",x:825,y:-205,z:80,label:"AUTONOMY / 02",text:"Its existence is autonomous; the artist merely sets the forces in motion."},
-    {kind:"image wide",x:575,y:-90,z:155,src:"assets/epigenetic-landscape.png",label:"EPIGENETIC LANDSCAPE",credit:"C. WADDINGTON"},
-    {kind:"text large",x:830,y:65,z:-20,label:"LATENT POTENTIAL / 03",text:"The landscape is not designed but generated. Each input produces a new morphology. The epigenetic landscape reveals what already exists as latent potential, but has yet to be expressed."}
+    {kind:"lead",x:470,y:-390,z:40,label:"METHOD / LAND ART",title:"LAND ART CAN BE USED LIKE A LENS?",text:"My primary reference is Land Art. I aim to investigate the web through the same conceptual lens with which Land Art artists engaged the landscape."},
+    {kind:"image",x:720,y:-390,z:135,src:"assets/lightning-field.png",label:"THE LIGHTNING FIELD",credit:"W. DE MARIA"},
+    {kind:"text",x:970,y:-390,z:-35,label:"PROCESS / 01",text:"The artwork is not the landscape itself, but the process of revealing the forces that continuously generate its morphology."},
+    {kind:"text",x:470,y:-145,z:80,label:"AUTONOMY / 02",text:"Its existence is autonomous; the artist merely sets the forces in motion."},
+    {kind:"image wide",x:720,y:-100,z:155,src:"assets/epigenetic-landscape.png",label:"EPIGENETIC LANDSCAPE",credit:"C. WADDINGTON"},
+    {kind:"text large",x:970,y:-100,z:-20,label:"LATENT POTENTIAL / 03",text:"The landscape is not designed but generated. Each input produces a new morphology. The epigenetic landscape reveals what already exists as latent potential, but has yet to be expressed."}
   ];
+  const landOrigin=landItems[0];
   landItems.forEach((item,index)=>{
-    const panel=document.createElement("article");panel.className=`land-panel ${item.kind}`;
+    const isLightning=item.src==="assets/lightning-field.png",isEpigenetic=item.src==="assets/epigenetic-landscape.png",panel=document.createElement(isLightning||isEpigenetic?"button":"article");panel.className=`land-panel ${item.kind} ${isLightning?"lightning-field-card":""} ${isEpigenetic?"epigenetic-landscape-card":""}`;
     panel.style.transform=`translate3d(${item.x}px,${item.y}px,${item.z}px)`;
     panel.innerHTML=item.kind.includes("image")?`<img src="${item.src}" alt="${item.label}"><span><small>${item.label}</small><em>${item.credit}</em></span>`:`<small>${item.label}</small>${item.title?`<strong>${item.title}</strong>`:""}<p>${item.text}</p>`;
     landCluster.append(panel);
-    if(index>0){const trail=document.createElement("div");trail.className="land-trail";for(let step=1;step<=7;step++){const frame=document.createElement("i"),t=step/7;frame.style.transform=`translate3d(${610+(item.x-610)*t-90}px,${-545+(item.y+545)*t-55}px,${40+(item.z-40)*t}px) scale(${.18+.82*t})`;trail.append(frame)}landCluster.append(trail)}
+    if(index>0){const trail=document.createElement("div");trail.className="land-trail";for(let step=1;step<=7;step++){const frame=document.createElement("i"),t=step/7;frame.style.transform=`translate3d(${landOrigin.x+(item.x-landOrigin.x)*t-90}px,${landOrigin.y+(item.y-landOrigin.y)*t-55}px,${landOrigin.z+(item.z-landOrigin.z)*t}px) scale(${.18+.82*t})`;trail.append(frame)}landCluster.append(trail)}
   });
+  const landscapeSequence=document.createElement("button");landscapeSequence.className="land-panel image landscape-sequence-card";landscapeSequence.style.transform="translate3d(1200px,-245px,110px)";landscapeSequence.innerHTML='<img src="assets/generative-landscape-01.jpg" alt="Generative landscape sequence"><span><small>GENERATIVE OUTPUT / 01</small><em>OPEN SEQUENCE ↗</em></span>';landCluster.append(landscapeSequence);
+  const landscapeSequenceTrail=document.createElement("div");landscapeSequenceTrail.className="land-trail";for(let step=1;step<=8;step++){const frame=document.createElement("i"),t=step/8;frame.style.transform=`translate3d(${landOrigin.x+(1200-landOrigin.x)*t-90}px,${landOrigin.y+(-245-landOrigin.y)*t-55}px,${landOrigin.z+(110-landOrigin.z)*t}px) scale(${.18+.82*t})`;landscapeSequenceTrail.append(frame)}landCluster.append(landscapeSequenceTrail);
+  const mirrorBox=document.createElement("button");mirrorBox.className="land-panel image mirror-box-card";mirrorBox.style.transform="translate3d(1200px,20px,70px)";mirrorBox.innerHTML='<img src="assets/mirror-box.jpg" alt="Mirror Box"><span><small>PERSONAL EXPERIMENT / 02</small><em>MIRROR BOX</em></span>';landCluster.append(mirrorBox);
+  const mirrorBoxTrail=document.createElement("div");mirrorBoxTrail.className="land-trail";for(let step=1;step<=8;step++){const frame=document.createElement("i"),t=step/8;frame.style.transform=`translate3d(${landOrigin.x+(1200-landOrigin.x)*t-90}px,${landOrigin.y+(20-landOrigin.y)*t-55}px,${landOrigin.z+(70-landOrigin.z)*t}px) scale(${.18+.82*t})`;mirrorBoxTrail.append(frame)}landCluster.append(mirrorBoxTrail);
   document.querySelector("#world").append(landCluster);
   const physicalCluster=document.createElement("section");physicalCluster.className="physical-cluster";
   const physicalPositions=[[430,365,115],[675,445,185]];
@@ -98,11 +103,11 @@
     {type:"image map-large",x:-1200,y:650,z:155,label:"SUBMARINE CABLES / EBSAS / SURFACE CHLOROPHYLL",src:"assets/global-submarine-cables-ebsas-chlorophyll.png"},
     {type:"image",x:-815,y:535,z:-40,label:"TEMPORAL MAPPING / PLANTING CALENDAR",src:"assets/planting-calendar.png"},
     {type:"image portrait",x:-555,y:430,z:135,label:"MAPPING MATRIX / ECOLOGICAL RELATIONS",src:"assets/mapping-matrix.png"},
-    {type:"reference",x:-610,y:650,z:-110,label:"REFERENCE / LANDSCAPE",title:"TAKING MEASURES ACROSS THE AMERICAN LANDSCAPE",text:"James Corner + Alex S. MacLean"},
+    {type:"reference",x:-610,y:650,z:5,label:"REFERENCE / LANDSCAPE",title:"TAKING MEASURES ACROSS THE AMERICAN LANDSCAPE",text:"James Corner + Alex S. MacLean"},
     {type:"statement",x:-315,y:625,z:35,label:"MAP / MATRIX",title:"MAP BECOME A TOOL FOR LOCATING,<br>MATRIX BECOME A TOOL FOR RELATING"}
   ];
   mappingItems.forEach((item,index)=>{
-    const panel=document.createElement(index===0||item.type==="reference"||item.type==="statement"?"div":"button");panel.className=`mapping-panel ${item.type}`;panel.style.transform=`translate3d(${item.x}px,${item.y}px,${item.z}px)`;
+    const panel=document.createElement(index===0||item.type==="statement"?"div":"button");panel.className=`mapping-panel ${item.type}`;panel.style.transform=`translate3d(${item.x}px,${item.y}px,${item.z}px)`;
     panel.innerHTML=item.type.includes("image")?`<img src="${item.src}" alt="${item.label}"><span><small>${item.label}</small><b>OPEN &nearr;</b></span>`:`<small>${item.label}</small><strong>${item.title}</strong>${item.text?`<em>${item.text}</em>`:""}`;
     if(item.src){panel.dataset.src=item.src;panel.dataset.title=item.label}
     mappingCluster.append(panel);
@@ -114,23 +119,12 @@
   const powerTrail=document.createElement("div");powerTrail.className="power-trail";
   for(let step=1;step<=12;step++){const frame=document.createElement("i"),t=step/12;frame.style.transform=`translate3d(${450+290*t-140}px,${835+40*t-55}px,${-80+140*t}px) scale(${.16+.84*t})`;powerTrail.append(frame)}
   physicalInfo.append(powerTrail);
-  const referencesCluster=document.createElement("section");referencesCluster.className="references-cluster";
-  const references=[
-    {title:"The Stack",author:"Benjamin H. Bratton",src:"assets/the-stack.png",pos:[-110,-450,-520]}
-  ];
-  const referencesTitle=document.createElement("div");referencesTitle.className="references-title";referencesTitle.style.transform="translate3d(20px,-270px,-710px)";referencesTitle.innerHTML="<small>FOUNDATION / 007</small><strong>THEORETICAL GROUND</strong><span>CORE REFERENCE</span>";referencesCluster.append(referencesTitle);
-  references.forEach((item,index)=>{
-    const card=document.createElement("button");card.className=`reference-index-card ${item.wide?"wide":""}`;card.style.transform=`translate3d(${item.pos[0]}px,${item.pos[1]}px,${item.pos[2]}px)`;card.dataset.src=item.src;card.dataset.title=item.title;card.dataset.author=item.author;card.innerHTML=`<img src="${item.src}" alt="${item.title}"><span><small>REF / ${String(index+1).padStart(2,"0")}</small><strong>${item.title}</strong><em>${item.author}</em></span>`;referencesCluster.append(card);
-    const trail=document.createElement("div");trail.className="reference-index-trail";for(let step=1;step<=7;step++){const frame=document.createElement("i"),t=step/7;frame.style.transform=`translate3d(${20+(item.pos[0]-20)*t-80}px,${-270+(item.pos[1]+270)*t-60}px,${-710+(item.pos[2]+710)*t}px) scale(${.18+.82*t})`;trail.append(frame)}referencesCluster.append(trail);
-  });
-  document.querySelector("#world").append(referencesCluster);
   const clusterFocusGroups={
     a:[document.querySelector(".question-node")],
     b:[physicalCluster,physicalInfo],
     c:[mappingCluster],
     d:[clusters[0],phraseCluster],
-    e:[landCluster],
-    f:[referencesCluster]
+    e:[landCluster,phraseCluster]
   };
   const focusElements=Object.values(clusterFocusGroups).flat().filter(Boolean);
   focusElements.forEach(element=>element.classList.add("cluster-focus"));
@@ -143,8 +137,7 @@
     b:{rx:2,ry:-4,z:.65,x:-315,y:-390},
     c:{rx:2,ry:4,z:.66,x:400,y:-350},
     d:{rx:-4,ry:5,z:.94,x:420,y:250},
-    e:{rx:-5,ry:-7,z:.8,x:-400,y:270},
-    f:{rx:-28,ry:-6,z:.72,x:90,y:450}
+    e:{rx:-5,ry:-7,z:.6,x:-430,y:170}
   };
   function resize(){const d=Math.min(devicePixelRatio,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,innerWidth,innerHeight);ctx.fillStyle="#0000001c";const g=44;for(let y=70;y<innerHeight;y+=g)for(let x=20;x<innerWidth;x+=g){ctx.fillRect(x,y,.7,.7)}}
   function render(){state.rx+=(state.trx-state.rx)*.085;state.ry+=(state.try-state.ry)*.085;state.z+=(state.tz-state.z)*.085;state.ox+=(state.tox-state.ox)*.085;state.oy+=(state.toy-state.oy)*.085;world.style.transform=`translate3d(${state.ox}px,${state.oy}px,0) scale(${state.z}) rotateX(${state.rx}deg) rotateY(${state.ry}deg)`;coords.textContent=`ORBIT / ${String(Math.round(state.ry+360)%360).padStart(3,"0")} DEG   TILT / ${String(Math.abs(Math.round(state.rx))).padStart(3,"0")} DEG`;requestAnimationFrame(render)}
@@ -152,19 +145,12 @@
   viewport.onpointermove=e=>{if(!state.drag)return;const dx=e.clientX-state.x,dy=e.clientY-state.y;if(Math.abs(dx)+Math.abs(dy)>2){state.moved=true;clearClusterFocus()}state.try+=dx*.13;state.trx=Math.max(-55,Math.min(55,state.trx-dy*.1));state.x=e.clientX;state.y=e.clientY;intro.style.opacity=".12";nav.forEach(b=>b.classList.remove("active"))};
   viewport.onpointerup=viewport.onpointercancel=()=>{state.drag=false;viewport.classList.remove("drag")};
   viewport.onwheel=e=>{e.preventDefault();state.tz=Math.max(.42,Math.min(2,state.tz-e.deltaY*.0008))};
-  nav.forEach(b=>b.onclick=()=>{const viewKey=b.dataset.view,view=views[viewKey];state.trx=view.rx;state.try=view.ry;state.tz=view.z;state.tox=view.x;state.toy=view.y;intro.style.opacity=".12";detail.classList.remove("open");about.classList.remove("open");setClusterFocus(viewKey);nav.forEach(x=>x.classList.toggle("active",x===b))});
+  const stopDetailMedia=()=>detail.querySelector("video")?.pause();
+  nav.forEach(b=>b.onclick=()=>{const viewKey=b.dataset.view,view=views[viewKey];state.trx=view.rx;state.try=view.ry;state.tz=view.z;state.tox=view.x;state.toy=view.y;intro.style.opacity=".12";stopDetailMedia();detail.classList.remove("open");about.classList.remove("open");setClusterFocus(viewKey);nav.forEach(x=>x.classList.toggle("active",x===b))});
   const placeholder='<p>Spazio riservato al contenuto. Qui potremo inserire testo, immagini, video, documenti o collegamenti relativi a ciascun materiale.</p>';
-  const channelChasers=`
-    <div class="reference-hero"><small>THE FAIRLY ODDPARENTS / CHANNEL CHASERS</small><strong>THE SCREEN BECOMES A SPACE.</strong><small>REFERENCE / AUDIOVISUAL MEDIA</small></div>
-    <ol class="reason-list">
-      <li><h3>The screen becomes a space</h3><p>Timmy does not simply watch television; he enters it. The screen ceases to function as a surface of representation and instead becomes an inhabitable environment.</p></li>
-      <li><h3>Each channel is a distinct territory</h3><p>Rather than a continuous medium, television is presented as an archipelago of heterogeneous worlds. This mirrors the Internet as a collection of differentiated territories rather than a homogeneous network.</p></li>
-      <li><h3>Navigation instead of viewing</h3><p>The remote control functions less as a device for changing programs than as an instrument of navigation. It enables movement between worlds rather than passive consumption.</p></li>
-      <li><h3>The environment transforms the subject</h3><p>Whenever Timmy enters a different channel, his body changes with it. The environment determines the form of the subject.</p><p class="research-question">How do different media infrastructures reshape perception, embodiment, and agency?</p><p>The traveler is not external to the territory; the territory actively transforms the traveler.</p></li>
-      <li><h3>Media as geomorphology</h3><p>Television is not represented as a linear sequence of programs but as a landscape made of adjacent media ecologies. Moving through it resembles crossing geological formations rather than browsing information.</p></li>
-    </ol>
-    <div class="reference-meta"><span>CLUSTER / CHANNEL CHASERS</span><span>STATUS / ACTIVE REFERENCE</span></div>`;
-  document.querySelectorAll(".card").forEach(card=>card.onclick=()=>{if(state.moved)return;const isChannel=card.dataset.title==="Channel Chasers";detail.querySelector(".code").textContent=`${card.dataset.code} / ${isChannel?"REFERENCE":"MATERIAL"}`;detail.querySelector("h2").textContent=card.dataset.title;detail.querySelector(".detail-content").innerHTML=isChannel?channelChasers:placeholder;detail.querySelector(".detail-status").textContent=isChannel?"MORPHOLOGY / MEDIA TERRITORY":"CONTENT / TO BE ADDED";detail.classList.toggle("research",isChannel);detail.classList.add("open");about.classList.remove("open")});
+  const channelChasers='<div class="channel-video"><video src="assets/timmy-turner.mp4" muted playsinline preload="auto" aria-label="Channel Chasers, fragment from 00:13 to 00:32"></video></div>';
+  document.querySelectorAll(".card").forEach(card=>card.onclick=()=>{if(state.moved)return;const isChannel=card.dataset.title==="Channel Chasers";detail.querySelector(".code").textContent=`${card.dataset.code} / ${isChannel?"REFERENCE":"MATERIAL"}`;detail.querySelector("h2").textContent=card.dataset.title;detail.querySelector(".detail-content").innerHTML=isChannel?channelChasers:placeholder;detail.querySelector(".detail-status").textContent=isChannel?"MORPHOLOGY / MEDIA TERRITORY":"CONTENT / TO BE ADDED";detail.classList.toggle("research",isChannel);detail.classList.toggle("channel-video-detail",isChannel);detail.classList.add("open");about.classList.remove("open");if(isChannel){const clip=detail.querySelector(".channel-video video"),start=13,end=32,playClip=()=>{clip.currentTime=start;clip.play().catch(()=>{})};if(clip.readyState>=1)playClip();else clip.addEventListener("loadedmetadata",playClip,{once:true});clip.addEventListener("timeupdate",()=>{if(clip.currentTime>=end){clip.pause();clip.currentTime=end}})}});
+  document.addEventListener("click",event=>{if(!event.target.closest('[data-title="Channel Chasers"],#detail'))detail.classList.remove("channel-video-detail")},true);
   document.querySelectorAll(".concept-card").forEach((card,index)=>card.onclick=()=>{if(state.moved)return;detail.querySelector(".code").textContent=`A-01.${index+1} / KEY CONCEPT`;detail.querySelector("h2").textContent=card.dataset.title;detail.querySelector(".detail-content").innerHTML=`<div class="concept-detail-index">CHANNEL CHASERS / CONCEPT 0${index+1}</div><p class="concept-detail-copy">${card.dataset.description}</p>`;detail.querySelector(".detail-status").textContent="RELATED REFERENCE / CHANNEL CHASERS";detail.classList.remove("research");detail.classList.add("open");about.classList.remove("open")});
   const datasetItems=["Submarine cables","Landing stations","Data centers","Internet Exchange Points (IXPs)","Server farms","Cell towers","Satellites","Fiber-optic networks","Routers and switching facilities","Network Operation Centers (NOCs)","Edge computing facilities","Cloud regions","Power infrastructure and electrical grids supporting data centers","Cooling systems","Cable conduits and underground ducts","Warehouses for cloud infrastructure","Energy landscapes","Water consumption","Mining sites for rare-earth minerals","Manufacturing plants for chips and hardware","Electronic waste (e-waste)","Logistics infrastructures"];
   datasetBox.onclick=()=>{const datasetTypes=["VECTOR","POINT","RASTER","NETWORK"],datasetCategory=index=>index<9?"INFRASTRUCTURE":index<13?"COMPUTATION":index<17?"RESOURCES":"ECOLOGY";detail.querySelector(".code").textContent="PHYSICAL MANIFESTATION / DATASET";detail.querySelector("h2").textContent="Dataset";detail.querySelector(".detail-content").innerHTML=`<p class="dataset-intro">Physical and ecological layers through which the Internet manifests.</p><div class="dataset-sheet"><div class="dataset-sheet-columns"><span></span><b>A / LAYER</b><b>B / CATEGORY</b><b>C / TYPE</b></div><div class="dataset-sheet-viewport"><div class="dataset-sheet-body">${datasetItems.map((item,index)=>`<div class="dataset-sheet-row"><span>${index+1}</span><strong>${item}</strong><em>${datasetCategory(index)}</em><i>${datasetTypes[index%datasetTypes.length]}</i></div>`).join("")}</div></div></div>`;detail.querySelector(".detail-status").textContent="DATASET / 22 LAYERS / 10 SEC SCAN";detail.classList.add("research","dataset-detail","open");about.classList.remove("open")};
@@ -172,6 +158,16 @@
   ecologyBox.onclick=()=>{detail.querySelector(".code").textContent="PHYSICAL MANIFESTATION / ECOLOGY";detail.querySelector("h2").textContent="Everything is interconnected";detail.querySelector(".detail-content").innerHTML='<div class="ecology-questions"><p>These layers intersect with ecological systems — but how?</p><p>What landscapes does the Internet produce?</p><p>How does the Internet reconfigure ecological landscapes?</p><p>How does the Internet inscribe itself onto the Earth’s ecosystems?</p><p>What ecological footprint does the Internet leave behind?</p></div>';detail.querySelector(".detail-status").textContent="ECOLOGICAL ENTANGLEMENTS / OPEN QUESTIONS";detail.classList.add("research","open");about.classList.remove("open")};
   rhizomeBox.onclick=()=>{detail.querySelector(".code").textContent="REFERENCE / DELEUZE + GUATTARI";detail.querySelector("h2").textContent="A Thousand Plateaus";detail.querySelector(".detail-content").innerHTML='<div class="rhizome-images"><img class="detail-book" src="assets/thousand-plateaus.png" alt="A Thousand Plateaus"><img class="rhizome-diagram" src="assets/rhizome-botanical-diagram.png" alt="Botanical diagram of a rhizome"></div><h3 class="rhizome-concept">RHIZOME</h3><p class="rhizome-copy">A rhizome is an open, horizontal, and non-hierarchical model: any point can connect to any other, without a single center or a predetermined order.</p>';detail.querySelector(".detail-status").textContent="DELEUZE + GUATTARI / CONCEPTUAL REFERENCE";detail.classList.add("research","rhizome-detail","open");about.classList.remove("open")};
   document.addEventListener("click",event=>{if(!event.target.closest(".rhizome-box,#detail"))detail.classList.remove("rhizome-detail")},true);
+  const lightningField=document.querySelector(".lightning-field-card");
+  lightningField.addEventListener("click",()=>{detail.querySelector(".code").textContent="LAND ART / FORCE FIELD";detail.querySelector("h2").textContent="The Lightning Field";detail.querySelector(".detail-content").innerHTML='<img class="detail-land-image" src="assets/lightning-field.png" alt="The Lightning Field by Walter De Maria"><p class="lightning-field-note">The Land Art reveals forces, weather, time...</p>';detail.querySelector(".detail-status").textContent="WALTER DE MARIA / LAND ART";detail.classList.add("research","lightning-detail","open");about.classList.remove("open")});
+  document.addEventListener("click",event=>{if(!event.target.closest(".lightning-field-card,#detail"))detail.classList.remove("lightning-detail")},true);
+  const epigeneticLandscape=document.querySelector(".epigenetic-landscape-card");
+  epigeneticLandscape.addEventListener("click",()=>{detail.querySelector(".code").textContent="GENERATIVE LANDSCAPE / MORPHOLOGY";detail.querySelector("h2").textContent="Epigenetic Landscape";detail.querySelector(".detail-content").innerHTML='<img class="detail-epigenetic-image" src="assets/epigenetic-landscape.png" alt="Epigenetic Landscape by C. Waddington"><p class="epigenetic-landscape-note">An epigenetic landscape is never fixed. Its morphology emerges through the continuous interactions between multiple forces.</p>';detail.querySelector(".detail-status").textContent="C. WADDINGTON / GENERATIVE MODEL";detail.classList.add("research","epigenetic-detail","open");about.classList.remove("open")});
+  document.addEventListener("click",event=>{if(!event.target.closest(".epigenetic-landscape-card,#detail"))detail.classList.remove("epigenetic-detail")},true);
+  landscapeSequence.addEventListener("click",()=>{detail.querySelector(".code").textContent="ARCHIVE / PREVIOUS EPIGENETIC STUDY";detail.querySelector("h2").textContent="Previous Experiment on the Epigenetic Landscape";detail.querySelector(".detail-content").innerHTML='<div class="landscape-slideshow"><img src="assets/generative-landscape-01.jpg" alt="Generative landscape view 1"><img src="assets/generative-landscape-02.jpg" alt="Generative landscape view 2"><img src="assets/generative-landscape-03.jpg" alt="Generative landscape view 3"></div>';detail.querySelector(".detail-status").textContent="PERSONAL ARCHIVE / 3 FRAMES / 3.75 SEC EACH / LOOP";detail.classList.add("research","landscape-sequence-detail","open");about.classList.remove("open")});
+  document.addEventListener("click",event=>{if(!event.target.closest(".landscape-sequence-card,#detail"))detail.classList.remove("landscape-sequence-detail")},true);
+  mirrorBox.addEventListener("click",()=>{detail.querySelector(".code").textContent="PERSONAL EXPERIMENT / DEVICE";detail.querySelector("h2").textContent="Mirror Box";detail.querySelector(".detail-content").innerHTML='<img class="mirror-box-device-image" src="assets/mirror-box-device.png" alt="Mirror Box device presentation">';detail.querySelector(".detail-status").textContent="MIRROR BOX / DEVICE STUDY";detail.classList.add("research","mirror-box-detail","open");about.classList.remove("open")});
+  document.addEventListener("click",event=>{if(!event.target.closest(".mirror-box-card,#detail"))detail.classList.remove("mirror-box-detail")},true);
   document.querySelectorAll(".mapping-panel.image").forEach(panel=>panel.onclick=()=>{
     const isCorner=panel.dataset.title==="TEMPORAL MAPPING / PLANTING CALENDAR",isMcHarg=panel.dataset.title==="MAPPING MATRIX / ECOLOGICAL RELATIONS";
     detail.classList.remove("dataset-detail","rhizome-detail","hyperobject-detail","planetary-detail","corner-detail","mcharg-detail","ecosystem-map-detail");
@@ -183,6 +179,7 @@
   document.addEventListener("click",event=>{if(!event.target.closest('[data-title="TEMPORAL MAPPING / PLANTING CALENDAR"],#detail'))detail.classList.remove("corner-detail")},true);
   document.addEventListener("click",event=>{if(!event.target.closest('[data-title="MAPPING MATRIX / ECOLOGICAL RELATIONS"],#detail'))detail.classList.remove("mcharg-detail")},true);
   document.addEventListener("click",event=>{if(!event.target.closest('[data-title="SUBMARINE CABLES / EBSAS / SURFACE CHLOROPHYLL"],#detail'))detail.classList.remove("ecosystem-map-detail")},true);
+  document.addEventListener("click",event=>{const landscapeReference=event.target.closest(".mapping-panel.reference");if(landscapeReference){detail.querySelector(".code").textContent="REFERENCE / LANDSCAPE";detail.querySelector("h2").textContent="Taking Measures Across the American Landscape";detail.querySelector(".detail-content").innerHTML='<p class="landscape-reference-author">James Corner + Alex S. MacLean</p>';detail.querySelector(".detail-status").textContent="CONCEPTUAL + VISUAL REFERENCE";detail.classList.add("research","landscape-reference-detail","open");about.classList.remove("open");return}if(!event.target.closest("#detail"))detail.classList.remove("landscape-reference-detail")},true);
   powerImage.onclick=()=>{detail.querySelector(".code").textContent="POWER / SYSTEMS / INFRASTRUCTURES";detail.querySelector("h2").textContent="Calculating Empires";detail.querySelector(".detail-content").innerHTML='<img class="detail-power-image" src="assets/calculating-empires.png" alt="Calculating Empires"><p class="concept-detail-copy">A visual genealogy of technology and power. The map connects communication, computation, classification, infrastructure, automation, and control across historical time.</p>';detail.querySelector(".detail-status").textContent="KATE CRAWFORD + VLADAN JOLER / 2023";detail.classList.add("research","open");about.classList.remove("open")};
   document.querySelectorAll(".reference-index-card").forEach(card=>card.onclick=()=>{
     const isHyperobject=card.dataset.title==="Hyperobjects",isPlanetary=card.dataset.title==="Environments of Planetary Urbanization";
@@ -194,8 +191,8 @@
   });
   document.addEventListener("click",event=>{if(!event.target.closest('[data-title="Hyperobjects"],#detail'))detail.classList.remove("hyperobject-detail")},true);
   document.addEventListener("click",event=>{if(!event.target.closest('[data-title="Environments of Planetary Urbanization"],#detail'))detail.classList.remove("planetary-detail")},true);
-  detail.querySelector(".close").onclick=()=>detail.classList.remove("open");
-  document.querySelector("#aboutBtn").onclick=()=>{about.classList.toggle("open");detail.classList.remove("open")};
+  detail.querySelector(".close").onclick=()=>{stopDetailMedia();detail.classList.remove("open")};
+  document.querySelector("#aboutBtn").onclick=()=>{about.classList.toggle("open");stopDetailMedia();detail.classList.remove("open")};
   document.querySelector(".logo").onclick=e=>{e.preventDefault();detail.querySelector(".code").textContent="KHORA / NAME / CONCEPT";detail.querySelector("h2").textContent="Why Khōra?";detail.querySelector(".detail-content").innerHTML='<div class="why-khora"><p>I chose the name <em>Khōra</em> because it describes the kind of space I am interested in investigating.</p><p>In Plato’s <em>Timaeus</em>, khōra is neither a form nor an object, but a receptacle: a generative field where things can emerge before taking shape.</p><p>I find this concept particularly relevant to the Internet, not as a network or an infrastructure, but as a latent territory whose morphology is continuously generated by the forces acting upon it.</p></div>';detail.querySelector(".detail-status").textContent="GENERATIVE FIELD / LATENT TERRITORY";detail.classList.add("research","open");about.classList.remove("open")};
   onkeydown=e=>{if(e.key==="ArrowLeft")state.try-=8;if(e.key==="ArrowRight")state.try+=8;if(e.key==="ArrowUp")state.trx+=6;if(e.key==="ArrowDown")state.trx-=6;if(e.key==="+"||e.key==="=")state.tz=Math.min(2,state.tz+.1);if(e.key==="-")state.tz=Math.max(.42,state.tz-.1);if(e.key==="Escape"){detail.classList.remove("open");about.classList.remove("open")}};
   onresize=resize;resize();render();
